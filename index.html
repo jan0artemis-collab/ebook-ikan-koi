@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nama Ebook Anda – Ubah Hidupmu Mulai Hari Ini</title>
+  <meta name="description" content="Panduan lengkap yang akan mengubah cara Anda berpikir dan bertindak." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    /* ─── RESET & VARIABLES ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0d0c0b;
+      --paper:  #f5f0e8;
+      --cream:  #ede8de;
+      --gold:   #b8945a;
+      --gold-l: #d4af7a;
+      --gold-d: #8a6c3a;
+      --warm:   #6b5240;
+      --muted:  #9a8c7e;
+      --white:  #faf8f4;
+      --r: 0.75rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    /* ─── GRAIN OVERLAY ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.35;
+    }
+
+    /* ─── TYPOGRAPHY ────────────────────────────────────── */
+    .display { font-family: 'Cormorant Garamond', serif; }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(13,12,11,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(4px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; letter-spacing: 0.18em; color: var(--gold);
+      text-transform: uppercase; text-decoration: none;
+    }
+    .nav-cta {
+      background: transparent; border: 1px solid var(--gold-d);
+      color: var(--gold-l); padding: 0.55rem 1.4rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+      transition: all 0.3s ease; border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 0;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 70% 40%, #2a1f10 0%, var(--ink) 70%);
+    }
+
+    .hero-left {
+      position: relative; z-index: 2;
+      padding: 9rem 4rem 6rem 5rem;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gold-d); padding-bottom: 0.5rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--white); margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-l); }
+    .hero-subtitle {
+      font-size: 1rem; line-height: 1.75; color: var(--muted);
+      max-width: 460px; margin-bottom: 2.5rem; font-weight: 300;
+    }
+
+    .price-badge {
+      display: inline-flex; align-items: baseline; gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .price-original {
+      font-size: 0.9rem; color: var(--muted); text-decoration: line-through;
+    }
+    .price-current {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 600; color: var(--gold);
+      line-height: 1;
+    }
+    .price-label {
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: var(--gold); color: var(--ink);
+      padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; border: none; cursor: pointer;
+      border-radius: 2px; transition: all 0.3s ease;
+      text-decoration: none; position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.15); transform: translateX(-101%);
+      transition: transform 0.4s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(184,148,90,0.3); }
+
+    .btn-icon { font-size: 1rem; }
+
+    .trust-row {
+      display: flex; align-items: center; gap: 2rem; margin-top: 2.5rem;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em;
+    }
+    .trust-icon { color: var(--gold); font-size: 0.9rem; }
+
+    /* ─── HERO RIGHT (book mockup) ───────────────────────── */
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6rem 5rem 6rem 2rem;
+    }
+
+    .book-wrap {
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50%       { transform: translateY(-18px) rotate(-2deg); }
+    }
+
+    .book-cover {
+      width: 280px; height: 380px;
+      background: linear-gradient(135deg, #1a1208 0%, #2d1f0a 40%, #1a1208 100%);
+      border-radius: 4px 12px 12px 4px;
+      position: relative; overflow: hidden;
+      box-shadow:
+        -6px 0 0 #0a0a08,
+        -10px 4px 0 #050503,
+        20px 40px 80px rgba(0,0,0,0.7),
+        0 0 0 1px rgba(184,148,90,0.2);
+    }
+    .book-cover-inner {
+      position: absolute; inset: 16px;
+      border: 1px solid rgba(184,148,90,0.3);
+      border-radius: 2px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      padding: 20px;
+    }
+    .book-cover-deco {
+      width: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .book-cover-icon {
+      font-size: 2.5rem; margin: 8px 0;
+    }
+    .book-cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--gold-l);
+      text-align: center; line-height: 1.3;
+    }
+    .book-cover-sub {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      color: var(--muted); text-transform: uppercase; text-align: center;
+    }
+    .book-cover-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem; color: var(--muted); margin-top: 8px;
+    }
+
+    .book-glow {
+      position: absolute; inset: -40px;
+      background: radial-gradient(ellipse at center, rgba(184,148,90,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* custom book image support */
+    .book-cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    /* ─── DIVIDER ────────────────────────────────────────── */
+    .section-divider {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 0 5rem; margin: 0 0 4rem;
+      opacity: 0.4;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--warm); }
+    .divider-gem { color: var(--gold); font-size: 0.6rem; }
+
+    /* ─── SECTIONS ──────────────────────────────────────── */
+    section { padding: 6rem 5rem; }
+
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold-l); }
+    .section-body {
+      font-size: 1rem; line-height: 1.8; color: var(--muted);
+      max-width: 580px; font-weight: 300;
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────── */
+    .about {
+      background: linear-gradient(to bottom, var(--ink), #110e09);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(145deg, #1c1409, #2a1f0e);
+      border: 1px solid rgba(184,148,90,0.15);
+      border-radius: 4px; overflow: hidden;
+      position: relative;
+    }
+    /* placeholder – replace src with real author photo */
+    .about-img-frame img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.85;
+      display: block;
+    }
+    .about-img-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+    }
+    .about-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-d), var(--warm));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .about-name-plate {
+      text-align: center;
+    }
+    .about-author-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; color: var(--gold-l);
+    }
+    .about-author-title {
+      font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em;
+    }
+    .about-accent-line {
+      position: absolute; top: -20px; right: -20px;
+      width: 100px; height: 100px;
+      border-top: 1px solid rgba(184,148,90,0.25);
+      border-right: 1px solid rgba(184,148,90,0.25);
+    }
+
+    /* ─── WHAT YOU GET ──────────────────────────────────── */
+    .features {
+      background: #0d0c0b;
+    }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-top: 4rem;
+    }
+    .feature-card {
+      background: #110e09; padding: 2.5rem 2rem;
+      border: 1px solid rgba(184,148,90,0.08);
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(to right, transparent, var(--gold-d), transparent);
+      transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .feature-card:hover { background: #18140a; }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; color: rgba(184,148,90,0.15);
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .feature-icon { font-size: 1.6rem; margin-bottom: 1rem; display: block; }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .feature-desc {
+      font-size: 0.85rem; line-height: 1.7; color: var(--muted); font-weight: 300;
+    }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────── */
+    .testimonials {
+      background: linear-gradient(135deg, #110e09 0%, #0d0c0b 100%);
+    }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .testi-card {
+      background: rgba(184,148,90,0.04);
+      border: 1px solid rgba(184,148,90,0.1);
+      padding: 2rem; border-radius: 4px;
+      transition: transform 0.3s ease;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic; color: var(--cream);
+      line-height: 1.65; margin-bottom: 1.25rem;
+    }
+    .testi-author {
+      font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .testi-role { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* ─── CTA SECTION ───────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, #1a1208 0%, #110e09 50%, #0d0c0b 100%);
+      text-align: center; padding: 8rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(184,148,90,0.07) 0%, transparent 70%);
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .cta-ornament {
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      color: var(--gold-d); text-transform: uppercase; margin-bottom: 2rem;
+    }
+
+    .guarantee-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap;
+    }
+    .guarantee-chip {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em;
+    }
+    .guarantee-chip .g-icon { color: var(--gold); }
+
+    /* ─── MODAL ─────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.88); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: #15110a; border: 1px solid rgba(184,148,90,0.2);
+      border-radius: 8px; padding: 3rem; max-width: 480px; width: 90%;
+      position: relative; transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 1.2rem; transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--white); }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--white); margin-bottom: 0.5rem;
+    }
+    .modal-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      display: block; font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .form-input {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,148,90,0.2); border-radius: 3px;
+      padding: 0.8rem 1rem; color: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { outline: none; border-color: var(--gold); }
+    .form-input::placeholder { color: var(--muted); }
+
+    .modal-btn {
+      width: 100%; background: var(--gold); color: var(--ink);
+      border: none; padding: 1rem; cursor: pointer; border-radius: 3px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .modal-btn:hover { background: var(--gold-l); }
+    .modal-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .modal-note {
+      font-size: 0.72rem; color: var(--muted); text-align: center;
+      margin-top: 1rem; line-height: 1.6;
+    }
+
+    /* payment options */
+    .pay-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .pay-option {
+      border: 1px solid rgba(184,148,90,0.15); border-radius: 4px;
+      padding: 0.9rem; text-align: center; cursor: pointer;
+      transition: all 0.2s; background: transparent;
+      color: var(--muted); font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+    }
+    .pay-option.active { border-color: var(--gold); color: var(--gold); background: rgba(184,148,90,0.06); }
+    .pay-option:hover { border-color: var(--gold-d); }
+    .pay-icon { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+
+    /* success state */
+    .success-state {
+      text-align: center; padding: 1rem 0;
+    }
+    .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .success-msg { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── FOOTER ────────────────────────────────────────── */
+    footer {
+      background: #080706; padding: 3rem 5rem;
+      border-top: 1px solid rgba(184,148,90,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--gold); letter-spacing: 0.15em;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.75rem; color: var(--muted); text-decoration: none;
+      letter-spacing: 0.06em; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.72rem; color: rgba(154,140,126,0.5); }
+
+    /* ─── SCROLL ANIMATIONS ─────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 8rem 2rem 3rem; }
+      .hero-right { padding: 2rem; justify-content: center; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 2rem; }
+      .section-divider { padding: 0 2rem; }
+      nav { padding: 1.25rem 1.5rem; }
+      footer { flex-direction: column; padding: 2.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="#">✦ NamaEbook</a>
+    <button class="nav-cta" onclick="openModal()">Beli Sekarang</button>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-left">
+      <span class="hero-eyebrow">✦ Edisi Pertama 2025</span>
+      <h1 class="hero-title display">
+        Rahasia yang<br>Mengubah <em>Cara Anda</em><br>Memandang Dunia
+      </h1>
+      <p class="hero-subtitle">
+        Panduan lengkap berisi strategi, mindset, dan langkah nyata yang telah membantu ribuan orang meraih kehidupan yang lebih bermakna dan berkualitas.
+      </p>
+
+      <div class="price-badge">
+        <span class="price-original">Rp 250.000</span>
+        <span class="price-current display">Rp 99.000</span>
+        <span class="price-label">/ PDF + Bonus</span>
+      </div>
+
+      <button class="btn-primary" onclick="openModal()">
+        <span class="btn-icon">⬇</span>
+        Dapatkan Ebook Sekarang
+      </button>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <span class="trust-icon">🔒</span>
+          Pembayaran Aman
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          Langsung Terkirim
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">↩</span>
+          Garansi 7 Hari
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right reveal">
+      <div class="book-wrap">
+        <div class="book-glow"></div>
+        <div class="book-cover">
+          <!--
+            GANTI GAMBAR: hapus div.book-cover-inner di bawah dan
+            ganti dengan: <img src="cover-ebook.jpg" alt="Cover Ebook" />
+          -->
+          <div class="book-cover-inner">
+            <div class="book-cover-deco"></div>
+            <div class="book-cover-icon">📖</div>
+            <div class="book-cover-title display">Rahasia<br>Mengubah Dunia</div>
+            <div class="book-cover-deco"></div>
+            <div class="book-cover-sub">Panduan Transformasi Hidup</div>
+            <div class="book-cover-author display">— Nama Penulis —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-gem">◆</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ─── ABOUT BOOK ─────────────────────────── -->
+  <section class="about reveal">
+    <div class="about-visual">
+      <div class="about-accent-line"></div>
+      <div class="about-img-frame">
+        <!--
+          GANTI FOTO PENULIS: hapus div.about-img-placeholder dan
+          ganti dengan: <img src="foto-penulis.jpg" alt="Nama Penulis" />
+        -->
+        <div class="about-img-placeholder">
+          <div class="about-avatar">👤</div>
+          <div class="about-name-plate">
+            <div class="about-author-name display">Nama Penulis</div>
+            <div class="about-author-title">Praktisi · Konsultan · Penulis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">✦ Tentang Ebook</p>
+      <h2 class="section-title display">Buku yang lahir dari <em>pengalaman nyata</em></h2>
+      <p class="section-body">
+        Selama lebih dari 10 tahun, saya telah menemani ratusan orang melewati masa-masa sulit dan menemukan cara baru untuk tumbuh. Semua pelajaran berharga itu kini saya rangkum dalam satu buku yang bisa Anda baca kapan saja, di mana saja.
+      </p>
+      <p class="section-body" style="margin-top:1rem;">
+        Bukan teori kosong. Ini adalah panduan yang telah dibuktikan, disempurnakan, dan siap membantu Anda mulai besok pagi.
+      </p>
+      <div style="margin-top:2rem; display:flex; gap:2.5rem; flex-wrap:wrap;">
+        <div>
+          <div class="display" style="font-size:2.5rem; color:var(--gold); font-weight:300;">12+</div>
+          <div style="font-size:0.78rem; color:var(--muted);">Bab Eksklusif</div>
+        </div>
+        <div>
+          <div class="display" style="font-size:2.5rem; color:var(--gold); font-weight:300;">200+</div>
+          <div style="font-size:0.78rem; color:var(--muted);">Halaman Konten</div>
+        </div>
+        <div>
+          <div class="display" style="font-size:2.5rem; color:var(--gold); font-weight:300;">1.2K</div>
+          <div style="font-size:0.78rem; color:var(--muted);">Pembaca Puas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-gem">◆</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ─── FEATURES ──────────────────────────── -->
+  <section class="features reveal">
+    <p class="section-label" style="text-align:center;">✦ Isi Ebook</p>
+    <h2 class="section-title display" style="text-align:center; max-width:600px; margin:0 auto 0.5rem;">
+      Apa yang akan Anda<br><em>pelajari & dapatkan</em>
+    </h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num display">01</div>
+        <span class="feature-icon">🧠</span>
+        <div class="feature-title display">Mindset Reset</div>
+        <p class="feature-desc">Cara mengidentifikasi dan membuang keyakinan negatif yang selama ini menghambat potensi terbaik Anda.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num display">02</div>
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title display">Sistem Tujuan</div>
+        <p class="feature-desc">Framework terbukti untuk menetapkan tujuan yang realistis namun ambisius, dan cara mencapainya step by step.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num display">03</div>
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title display">Produktivitas Hakiki</div>
+        <p class="feature-desc">Bukan soal kerja lebih keras, tapi bekerja lebih cerdas. Teknik manajemen energi dan fokus yang mengubah segalanya.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num display">04</div>
+        <span class="feature-icon">🤝</span>
+        <div class="feature-title display">Relasi Berkualitas</div>
+        <p class="feature-desc">Membangun jaringan dan hubungan bermakna yang mendukung pertumbuhan Anda secara profesional maupun personal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num display">05</div>
+        <span class="feature-icon">💰</span>
+        <div class="feature-title display">Kebebasan Finansial</div>
+        <p class="feature-desc">Prinsip dasar mengelola, menumbuhkan, dan membebaskan diri dari tekanan finansial yang paling sering dialami.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num display">06</div>
+        <span class="feature-icon">🎁</span>
+        <div class="feature-title display">Bonus Eksklusif</div>
+        <p class="feature-desc">Workbook 30 hari + checklist printable + akses ke grup komunitas privat khusus pembaca ebook ini.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ──────────────────────── -->
+  <section class="testimonials reveal">
+    <p class="section-label">✦ Kata Mereka</p>
+    <h2 class="section-title display">Ribuan pembaca<br>telah merasakannya</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ini bukan ebook biasa. Saya sudah baca puluhan buku self-help tapi ini yang pertama benar-benar mengubah tindakan saya sehari-hari."</p>
+        <div class="testi-author">Andi Pratama</div>
+        <div class="testi-role">Pengusaha, Jakarta</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Habis baca satu malam, langsung saya praktikkan. Tiga minggu kemudian, pola pikir saya berubah total. Worth every penny!"</p>
+        <div class="testi-author">Sari Wulandari</div>
+        <div class="testi-role">Freelance Designer, Bandung</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Sangat direkomendasikan untuk siapapun yang merasa stuck dan tidak tahu harus mulai dari mana. Bahasanya mudah dipahami."</p>
+        <div class="testi-author">Reza Mahendra</div>
+        <div class="testi-role">Fresh Graduate, Surabaya</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────── -->
+  <section class="cta-section reveal">
+    <div class="cta-inner">
+      <p class="cta-ornament">◆ ◆ ◆</p>
+      <p class="section-label">✦ Mulai Perjalananmu</p>
+      <h2 class="section-title display" style="max-width:100%;">
+        Satu keputusan kecil bisa<br>mengubah segalanya
+      </h2>
+      <p class="section-body" style="margin: 0 auto 2.5rem; text-align:center; max-width:480px;">
+        Harga spesial ini tidak akan berlaku selamanya. Dapatkan ebook + seluruh bonusnya sekarang dan mulai transformasi Anda hari ini.
+      </p>
+
+      <div class="price-badge" style="justify-content:center; margin-bottom:2rem;">
+        <span class="price-original">Rp 250.000</span>
+        <span class="price-current display">Rp 99.000</span>
+      </div>
+
+      <button class="btn-primary" onclick="openModal()" style="font-size:0.9rem; padding:1.1rem 3rem;">
+        <span>⬇</span> Beli Ebook Sekarang
+      </button>
+
+      <div class="guarantee-row">
+        <div class="guarantee-chip"><span class="g-icon">🔒</span> Pembayaran 100% Aman</div>
+        <div class="guarantee-chip"><span class="g-icon">⚡</span> Download Langsung</div>
+        <div class="guarantee-chip"><span class="g-icon">↩</span> Garansi Uang Kembali 7 Hari</div>
+        <div class="guarantee-chip"><span class="g-icon">📧</span> Notif Email Otomatis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────── -->
+  <footer>
+    <div class="footer-brand">✦ NamaEbook</div>
+    <div class="footer-links">
+      <a href="#">Kebijakan Privasi</a>
+      <a href="#">Syarat & Ketentuan</a>
+      <a href="mailto:penjual@email.com">Kontak</a>
+    </div>
+    <div class="footer-copy">© 2025 Nama Penulis. Hak cipta dilindungi.</div>
+  </footer>
+
+  <!-- ─── MODAL PEMBELIAN ───────────────────── -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+
+      <!-- STEP 1: Form -->
+      <div id="formStep">
+        <h2 class="modal-title display">Beli Ebook</h2>
+        <p class="modal-sub">Isi data Anda. File akan dikirim ke email setelah pembayaran.</p>
+
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input class="form-input" type="text" id="buyerName" placeholder="Nama Anda" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alamat Email</label>
+          <input class="form-input" type="email" id="buyerEmail" placeholder="email@domain.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor WhatsApp (opsional)</label>
+          <input class="form-input" type="tel" id="buyerPhone" placeholder="+62 812 xxxx xxxx" />
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label class="form-label">Metode Pembayaran</label>
+          <div class="pay-options">
+            <button class="pay-option active" onclick="selectPay(this,'transfer')">
+              <span class="pay-icon">🏦</span> Transfer Bank
+            </button>
+            <button class="pay-option" onclick="selectPay(this,'qris')">
+              <span class="pay-icon">📱</span> QRIS
+            </button>
+          </div>
+        </div>
+
+        <button class="modal-btn" id="buyBtn" onclick="handleBuy()">
+          Bayar Rp 99.000 →
+        </button>
+        <p class="modal-note">🔒 Data Anda aman. Email berisi link download akan dikirim otomatis setelah konfirmasi pembayaran.</p>
+      </div>
+
+      <!-- STEP 2: Success -->
+      <div id="successStep" style="display:none;">
+        <div class="success-state">
+          <div class="success-icon">✅</div>
+          <div class="success-title display">Pesanan Diterima!</div>
+          <p class="success-msg">
+            Terima kasih, <strong id="successName"></strong>!<br><br>
+            Konfirmasi dan instruksi pembayaran telah dikirim ke <strong id="successEmail"></strong>.<br><br>
+            Setelah pembayaran terverifikasi, link download ebook akan langsung dikirim ke email Anda.
+          </p>
+          <button class="modal-btn" onclick="closeModal()" style="margin-top:1.5rem;">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SCRIPTS ───────────────────────────── -->
+  <script>
+    /* ══════════════════════════════════════════════
+       ⚙  KONFIGURASI – Isi sesuai data Anda
+    ══════════════════════════════════════════════ */
+    const CONFIG = {
+      // --- EmailJS ---
+      // 1. Daftar di https://emailjs.com (gratis 200 email/bulan)
+      // 2. Buat Service, Template, dan salin ID-nya ke sini
+      emailjs: {
+        publicKey:  "YOUR_EMAILJS_PUBLIC_KEY",   // ← ganti
+        serviceId:  "YOUR_SERVICE_ID",            // ← ganti
+        // Template untuk PEMBELI (kirim konfirmasi + instruksi bayar)
+        buyerTemplateId:  "YOUR_BUYER_TEMPLATE_ID",  // ← ganti
+        // Template untuk PENJUAL (notifikasi ada order baru)
+        sellerTemplateId: "YOUR_SELLER_TEMPLATE_ID", // ← ganti
+      },
+
+      // --- Info Penjual ---
+      sellerEmail: "penjual@email.com",           // ← ganti
+      sellerName:  "Nama Penjual",
+
+      // --- Produk ---
+      productName:  "Ebook Rahasia Mengubah Dunia",
+      productPrice: "Rp 99.000",
+
+      // --- Pembayaran (isi salah satu atau keduanya) ---
+      bankTransfer: {
+        bankName:    "BCA",
+        accountNo:   "1234567890",
+        accountName: "Nama Penjual",
+      },
+      // Jika pakai Gumroad, isi URL di sini dan aktifkan redirect
+      gumroadUrl: "",  // contoh: "https://gum.co/namaebook"
+    };
+
+    /* ══════════════════════════════════════════════
+       Inisialisasi EmailJS
+    ══════════════════════════════════════════════ */
+    (function() {
+      if (CONFIG.emailjs.publicKey !== "YOUR_EMAILJS_PUBLIC_KEY") {
+        emailjs.init({ publicKey: CONFIG.emailjs.publicKey });
+      }
+    })();
+
+    /* ── Modal ─────────────────────────────────── */
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      // reset form
+      setTimeout(() => {
+        document.getElementById('formStep').style.display = 'block';
+        document.getElementById('successStep').style.display = 'none';
+        document.getElementById('buyerName').value = '';
+        document.getElementById('buyerEmail').value = '';
+        document.getElementById('buyerPhone').value = '';
+      }, 300);
+    }
+    function closeOnOverlay(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    let selectedPay = 'transfer';
+    function selectPay(btn, method) {
+      selectedPay = method;
+      document.querySelectorAll('.pay-option').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /* ── Buy Handler ───────────────────────────── */
+    async function handleBuy() {
+      const name  = document.getElementById('buyerName').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+
+      if (!name || !email) { alert('Mohon isi Nama dan Email Anda.'); return; }
+      if (!email.includes('@')) { alert('Format email tidak valid.'); return; }
+
+      // Jika pakai Gumroad, redirect langsung
+      if (CONFIG.gumroadUrl) {
+        window.open(CONFIG.gumroadUrl + '?wanted=true&email=' + encodeURIComponent(email), '_blank');
+        return;
+      }
+
+      const btn = document.getElementById('buyBtn');
+      btn.disabled = true;
+      btn.textContent = 'Memproses…';
+
+      const orderData = {
+        buyer_name:    name,
+        buyer_email:   email,
+        buyer_phone:   phone || '-',
+        product_name:  CONFIG.productName,
+        product_price: CONFIG.productPrice,
+        pay_method:    selectedPay === 'transfer' ? 'Transfer Bank' : 'QRIS',
+        bank_name:     CONFIG.bankTransfer.bankName,
+        account_no:    CONFIG.bankTransfer.accountNo,
+        account_name:  CONFIG.bankTransfer.accountName,
+        seller_email:  CONFIG.sellerEmail,
+        seller_name:   CONFIG.sellerName,
+        order_id:      'ORD-' + Date.now(),
+        order_date:    new Date().toLocaleString('id-ID'),
+      };
+
+      try {
+        const ejsOk = CONFIG.emailjs.publicKey !== "YOUR_EMAILJS_PUBLIC_KEY";
+
+        if (ejsOk) {
+          // Kirim email ke PEMBELI
+          await emailjs.send(
+            CONFIG.emailjs.serviceId,
+            CONFIG.emailjs.buyerTemplateId,
+            { ...orderData, to_email: email, to_name: name }
+          );
+          // Kirim notifikasi ke PENJUAL
+          await emailjs.send(
+            CONFIG.emailjs.serviceId,
+            CONFIG.emailjs.sellerTemplateId,
+            { ...orderData, to_email: CONFIG.sellerEmail, to_name: CONFIG.sellerName }
+          );
+          console.log('✅ Kedua email terkirim.');
+        } else {
+          // Mode demo: EmailJS belum dikonfigurasi
+          console.warn('EmailJS belum dikonfigurasi. Lihat CONFIG di atas.');
+          await new Promise(r => setTimeout(r, 1200));
+        }
+
+        // Tampilkan sukses
+        document.getElementById('successName').textContent  = name;
+        document.getElementById('successEmail').textContent = email;
+        document.getElementById('formStep').style.display   = 'none';
+        document.getElementById('successStep').style.display = 'block';
+
+      } catch (err) {
+        console.error('Email error:', err);
+        alert('Terjadi kesalahan. Silakan coba lagi atau hubungi penjual langsung.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Bayar Rp 99.000 →';
+      }
+    }
+
+    /* ── Scroll Reveal ─────────────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Hero book reveals on load
+    window.addEventListener('load', () => {
+      document.querySelector('.hero-right').classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>
